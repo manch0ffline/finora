@@ -95,7 +95,7 @@ export function BudgetList({
             value={String(month)}
             onValueChange={(v) => updatePeriod(Number(v), year)}
           >
-            <SelectTrigger className="h-11 min-w-[10rem] rounded-full border-0 bg-muted/70 px-4 shadow-none hover:bg-muted dark:bg-muted/50">
+            <SelectTrigger className="h-11 min-w-[10rem] justify-between gap-2 rounded-full border-0 bg-muted/70 px-4 pr-4 shadow-none hover:bg-muted dark:bg-muted/50">
               <SelectValue>
                 {(value: string | null) =>
                   value ? t(`months.${value}`) : null
@@ -114,7 +114,7 @@ export function BudgetList({
             value={String(year)}
             onValueChange={(v) => updatePeriod(month, Number(v))}
           >
-            <SelectTrigger className="h-11 min-w-[6.5rem] rounded-full border-0 bg-muted/70 px-4 shadow-none hover:bg-muted dark:bg-muted/50">
+            <SelectTrigger className="h-11 min-w-[6.5rem] justify-between gap-2 rounded-full border-0 bg-muted/70 px-4 pr-4 shadow-none hover:bg-muted dark:bg-muted/50">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -142,14 +142,14 @@ export function BudgetForm({
                 form.setValue("category_id", v ?? "", { shouldValidate: true })
               }
             >
-              <SelectTrigger className="h-10 w-full rounded-xl">
+              <SelectTrigger className="h-10 w-full min-w-0 rounded-xl px-3 pr-3.5">
                 <SelectValue placeholder={t("budgets.selectCategory")}>
                   {(value: string | null) => {
                     if (!value) return null;
                     const cat = categoryMap.get(value);
                     if (!cat) return null;
                     return (
-                      <span className="flex items-center gap-2">
+                      <span className="flex min-w-0 items-center gap-2">
                         <CategoryIcon
                           icon={cat.icon}
                           color={cat.color}
@@ -217,7 +217,7 @@ export function BudgetForm({
                   form.setValue("month", Number(v), { shouldValidate: true })
                 }
               >
-                <SelectTrigger className="h-10 w-full rounded-xl">
+                <SelectTrigger className="h-10 w-full min-w-0 rounded-xl px-3 pr-3.5">
                   <SelectValue>
                     {(value: string | null) =>
                       value ? t(`months.${value}`) : null
@@ -243,7 +243,7 @@ export function BudgetForm({
                   form.setValue("year", Number(v), { shouldValidate: true })
                 }
               >
-                <SelectTrigger className="h-10 w-full rounded-xl">
+                <SelectTrigger className="h-10 w-full min-w-0 rounded-xl px-3 pr-3.5">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

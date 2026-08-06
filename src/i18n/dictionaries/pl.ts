@@ -61,6 +61,8 @@ export const pl: Dictionary = {
     income: "Przychód",
     expense: "Wydatek",
     allCategories: "Wszystkie kategorie",
+    fromDate: "Od",
+    toDate: "Do",
     emptyTitle: "Brak transakcji",
     emptyDesc: "Zmień filtry lub dodaj pierwszą transakcję.",
     edit: "Edytuj",

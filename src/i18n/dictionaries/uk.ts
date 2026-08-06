@@ -61,6 +61,8 @@ export const uk: Dictionary = {
     income: "Дохід",
     expense: "Витрата",
     allCategories: "Усі категорії",
+    fromDate: "Від",
+    toDate: "До",
     emptyTitle: "Транзакцій не знайдено",
     emptyDesc: "Змініть фільтри або додайте першу транзакцію.",
     edit: "Редагувати",

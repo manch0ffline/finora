@@ -142,23 +142,23 @@ export function CategoryList({ categories }: CategoryListProps) {
     <div className="space-y-4">
       <Tabs defaultValue="expense" className="w-full">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <TabsList className="h-11 rounded-full bg-muted/70 p-1 dark:bg-muted/50">
+          <TabsList className="h-12 w-full rounded-full bg-muted/70 p-1.5 sm:w-auto dark:bg-muted/50">
             <TabsTrigger
               value="expense"
-              className="rounded-full px-4 data-active:shadow-sm"
+              className="h-full min-h-9 flex-1 rounded-full px-5 py-2 text-sm font-medium data-active:shadow-sm sm:flex-none sm:px-6"
             >
               {t("categories.expenses")} ({expense.length})
             </TabsTrigger>
             <TabsTrigger
               value="income"
-              className="rounded-full px-4 data-active:shadow-sm"
+              className="h-full min-h-9 flex-1 rounded-full px-5 py-2 text-sm font-medium data-active:shadow-sm sm:flex-none sm:px-6"
             >
               {t("categories.income")} ({income.length})
             </TabsTrigger>
           </TabsList>
           <Button
             size="lg"
-            className="h-11 rounded-full px-5 shadow-sm"
+            className="h-12 w-full rounded-full px-5 shadow-sm sm:w-auto"
             onClick={openCreate}
           >
             <Plus className="size-4" />

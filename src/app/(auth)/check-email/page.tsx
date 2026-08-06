@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Mail, ArrowLeft, Inbox } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { createPageMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
   title: "Confirm your email",
@@ -82,18 +83,26 @@ export default async function CheckEmailPage({ searchParams }: PageProps) {
             again.
           </p>
 
-          <div className="mt-6 flex w-full flex-col gap-2 sm:flex-row">
-            <Button className="flex-1" render={<Link href="/login" />}>
-              Go to sign in
-            </Button>
-            <Button
-              variant="outline"
-              className="flex-1"
-              render={<Link href="/register" />}
+          <div className="mt-6 flex w-full flex-col gap-3">
+            <Link
+              href="/login"
+              className={cn(
+                buttonVariants({ variant: "default" }),
+                "inline-flex h-14 min-h-14 w-full items-center justify-center gap-2 rounded-2xl px-6 text-base font-semibold"
+              )}
             >
-              <ArrowLeft data-icon="inline-start" aria-hidden />
+              Go to sign in
+            </Link>
+            <Link
+              href="/register"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "inline-flex h-14 min-h-14 w-full items-center justify-center gap-2 rounded-2xl px-6 text-base font-medium"
+              )}
+            >
+              <ArrowLeft className="size-5 shrink-0" aria-hidden />
               Back
-            </Button>
+            </Link>
           </div>
         </div>
       </div>

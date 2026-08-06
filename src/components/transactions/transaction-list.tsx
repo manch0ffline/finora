@@ -114,6 +114,8 @@ export function TransactionList({
 
   const typeFilter = searchParams.get("type") ?? "all";
   const categoryFilter = searchParams.get("category_id") ?? "all";
+  const fromFilter = searchParams.get("from") ?? "";
+  const toFilter = searchParams.get("to") ?? "";
   const categoryNameMap = useMemo(
     () => new Map(categories.map((c) => [c.id, c.name])),
     [categories]
@@ -121,6 +123,10 @@ export function TransactionList({
 
   const controlClass =
     "h-11 rounded-full border-0 bg-muted/70 px-4 text-sm shadow-none hover:bg-muted dark:bg-muted/50 dark:hover:bg-muted/70";
+  const selectControlClass = cn(
+    controlClass,
+    "justify-between gap-2 pr-4 pl-4"
+  );
 
   return (
     <div className="space-y-5">
@@ -153,9 +159,7 @@ export function TransactionList({
             value={typeFilter}
             onValueChange={(v) => updateParams({ type: v ?? "all", page: "1" })}
           >
-            <SelectTrigger
-              className={cn(controlClass, "min-w-[9.5rem] justify-between gap-2 pr-3")}
-            >
+            <SelectTrigger className={cn(selectControlClass, "min-w-[9.5rem]")}>
               <SelectValue>
                 {(value: string | null) => {
                   if (!value || value === "all") return t("transactions.allTypes");
@@ -178,9 +182,7 @@ export function TransactionList({
               updateParams({ category_id: v ?? "all", page: "1" })
             }
           >
-            <SelectTrigger
-              className={cn(controlClass, "min-w-[11rem] justify-between gap-2 pr-3")}
-            >
+            <SelectTrigger className={cn(selectControlClass, "min-w-[11rem]")}>
               <SelectValue>
                 {(value: string | null) => {
                   if (!value || value === "all")
@@ -201,19 +203,17 @@ export function TransactionList({
             </SelectContent>
           </Select>
 
-          <Input
-            type="date"
-            className={cn(controlClass, "w-[9.75rem] min-w-[9.75rem]")}
-            defaultValue={searchParams.get("from") ?? ""}
-            onChange={(e) => updateParams({ from: e.target.value, page: "1" })}
-            aria-label={t("transactions.date")}
+          <DateFilterField
+            value={fromFilter}
+            placeholder={t("transactions.fromDate")}
+            className={controlClass}
+            onChange={(value) => updateParams({ from: value, page: "1" })}
           />
-          <Input
-            type="date"
-            className={cn(controlClass, "w-[9.75rem] min-w-[9.75rem]")}
-            defaultValue={searchParams.get("to") ?? ""}
-            onChange={(e) => updateParams({ to: e.target.value, page: "1" })}
-            aria-label={t("transactions.date")}
+          <DateFilterField
+            value={toFilter}
+            placeholder={t("transactions.toDate")}
+            className={controlClass}
+            onChange={(value) => updateParams({ to: value, page: "1" })}
           />
 
           <Button
@@ -386,6 +386,45 @@ export function TransactionList({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </div>
+  );
+}
+
+/** Date filter with visible placeholder when empty (native date inputs look blank on mobile). */
+function DateFilterField({
+  value,
+  placeholder,
+  className,
+  onChange,
+}: {
+  value: string;
+  placeholder: string;
+  className?: string;
+  onChange: (value: string) => void;
+}) {
+  const empty = !value;
+
+  return (
+    <div className="relative min-w-0 flex-1 basis-[calc(50%-0.35rem)] sm:flex-none sm:basis-auto">
+      <Input
+        type="date"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={placeholder}
+        className={cn(
+          className,
+          "w-full min-w-0 sm:w-[10.75rem]",
+          // Extra room so the native calendar icon is not glued to the edge
+          "pr-3.5 pl-4",
+          empty &&
+            "text-transparent [&::-webkit-datetime-edit]:text-transparent [&::-webkit-datetime-edit-fields-wrapper]:opacity-0"
+        )}
+      />
+      {empty ? (
+        <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-sm text-muted-foreground">
+          {placeholder}
+        </span>
+      ) : null}
     </div>
   );
 }

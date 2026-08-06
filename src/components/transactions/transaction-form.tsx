@@ -47,8 +47,8 @@ interface TransactionFormProps {
   transaction?: Transaction | null;
 }
 
-const fieldClass = "h-10 rounded-xl px-3";
-const selectTriggerClass = "h-10 w-full min-w-0 rounded-xl";
+const fieldClass = "h-10 w-full rounded-xl px-3";
+const selectTriggerClass = "h-10 w-full min-w-0 rounded-xl px-3 pr-3.5";
 
 export function TransactionForm({
   open,

@@ -59,6 +59,8 @@ export const en = {
     income: "Income",
     expense: "Expense",
     allCategories: "All categories",
+    fromDate: "From",
+    toDate: "To",
     emptyTitle: "No transactions found",
     emptyDesc: "Try adjusting filters or add your first transaction.",
     edit: "Edit",
